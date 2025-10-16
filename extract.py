@@ -13,7 +13,6 @@ from prompt import REACT_PROMPT_WITH_FORMAT_INSTRUCTIONS
 from schemas import AgentResponse
 
 
-# 🔹 Solo TavilyExtract, sin search
 tools = [
     TavilyExtract(extract_depth="basic", include_images=False)
 ]
@@ -39,7 +38,6 @@ chain = agent_executor | extract_output | structured_llm
 
 
 def main():
-    # 👇 Aquí pasas las URLs que quieres extraer
     urls = [
         "https://example.com/job-posting-1",
         "https://example.com/job-posting-2",
